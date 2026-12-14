@@ -107,7 +107,7 @@ async function start() {
   console.log(`NEXO Campus está disponible en ${url}`)
   if (e2e) {
     const localCache = fileURLToPath(new URL('../../../../work/cypress-cache/', import.meta.url))
-    const cypressEnv = { ...overrides, CYPRESS_BASE_URL: url }
+    const cypressEnv = { ...overrides, CYPRESS_BASE_URL: url, CYPRESS_API_URL: api + '/api' }
     if (!process.env.CYPRESS_CACHE_FOLDER && existsSync(localCache)) cypressEnv.CYPRESS_CACHE_FOLDER = localCache
     const spec = process.env.CYPRESS_SPEC
     const args = ['run', ...(spec ? ['--spec', spec] : [])]
