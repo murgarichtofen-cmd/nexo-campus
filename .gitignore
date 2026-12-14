@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.env
+data/
+*.sqlite*
+coverage/
+cypress/screenshots/
+cypress/videos/
+.platform.pid
+*.log
+
