@@ -39,11 +39,6 @@ La aplicación guarda los registros en `backend/data/nexocampus.sqlite`. Usa una
 - `frontend/src` contiene rutas, vistas, componentes, hojas de estilo, hooks y servicios Axios.
 - `backend/src` contiene rutas Express, validación, servicios y el esquema SQLite.
 - `backend/tests`, `frontend/src/tests` y `cypress/e2e` contienen las pruebas.
-- `docs/` incluye arquitectura, wireframes, fuentes gráficas y verificación.
+- `docs/wireframes/` incluye la lámina del diseño. La documentación técnica se entrega con el informe.
 
 El entorno local no incorpora cuentas de acceso, autorización por rol ni operación multiuniversidad. Usa los datos ficticios incluidos. SQLite conserva el historial al cancelar inscripciones y devuelve un conflicto al intentar eliminar eventos o participantes con historial. Los servicios devuelven `{ data }` en consultas y mutaciones con cuerpo, y `{ message, errors? }` en errores. El servidor verifica duplicados, disponibilidad, estado y ambos identificadores dentro de una transacción.
-
-## Referencias
-
-Consulta [Referencias técnicas](docs/referencias/fuentes.md) y [Registro de imágenes](docs/referencias/imagenes.md).
-
