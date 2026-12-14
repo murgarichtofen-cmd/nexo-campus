@@ -37,7 +37,7 @@ describe('Inspección visual y de resoluciones', () => {
       for (const [path, evidenceName] of checks) {
         cy.visit(path);
         assertLayout(width, path);
-        if (captureWidths.has(width)) cy.screenshot(`${evidenceName}-${width}`, { capture: 'viewport' });
+        if (path === '/' || captureWidths.has(width)) cy.screenshot(`${evidenceName}-${width}`, { capture: 'viewport' });
       }
     });
   }
@@ -45,14 +45,15 @@ describe('Inspección visual y de resoluciones', () => {
   it('captura el formulario de alta, la búsqueda y la edición', () => {
     cy.visit('/gestion/eventos');
     cy.contains('button', 'Nuevo evento').click();
-    cy.get('dialog[open]').should('be.visible');
+    cy.get('dialog[open] input[name="title"]').should('be.visible');
     cy.screenshot('05-crear-evento-1440', { capture: 'viewport' });
     cy.get('dialog[open] button[aria-label="Cerrar"]').click();
     cy.get('main input[type="search"]').first().type('Foro de Innovación');
+    cy.get('main tbody tr').should('have.length', 1);
     cy.contains('tbody tr', 'Foro de Innovación 2026').should('be.visible');
     cy.screenshot('06-busqueda-eventos-1440', { capture: 'viewport' });
     cy.get('button[aria-label="Editar Foro de Innovación 2026"]').click();
-    cy.get('dialog[open]').should('be.visible');
+    cy.get('dialog[open] input[name="title"]').should('have.value', 'Foro de Innovación 2026');
     cy.screenshot('07-editar-evento-1440', { capture: 'viewport' });
   });
 });

@@ -35,7 +35,7 @@ function mount(path, endpoints = {}) {
   });
   api.defaults.adapter = adapter;
   const user = userEvent.setup();
-  render(<MemoryRouter future={{ v7_startTransition: true, v7_relativeSplatPath: true }} initialEntries={[path]}><App /></MemoryRouter>);
+  render(<MemoryRouter initialEntries={[path]}><App /></MemoryRouter>);
   return { adapter, user, main: within(screen.getByRole('main')) };
 }
 

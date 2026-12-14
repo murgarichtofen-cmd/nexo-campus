@@ -3,7 +3,9 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "engines": { "node": ">=24.2" },
+  "engines": {
+    "node": ">=24.2"
+  },
   "scripts": {
     "dev": "node scripts/run-platform.mjs",
     "start": "node --env-file-if-exists=.env backend/src/server.js",
@@ -14,15 +16,15 @@
     "test:e2e": "node scripts/run-platform.mjs --e2e"
   },
   "dependencies": {
-    "@fontsource-variable/manrope": "^5.2.0",
     "@fontsource-variable/inter": "^5.2.0",
+    "@fontsource-variable/manrope": "^5.2.0",
     "axios": "^1.13.0",
     "bootstrap": "^5.3.8",
     "express": "^5.2.0",
     "lucide-react": "^0.468.0",
     "react": "^19.2.0",
     "react-dom": "^19.2.0",
-    "react-router-dom": "^6.30.0"
+    "react-router-dom": "^7.18.7"
   },
   "devDependencies": {
     "@babel/preset-env": "^7.26.0",

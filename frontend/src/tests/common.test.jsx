@@ -35,7 +35,7 @@ test('el botón admite activación accesible y respeta el estado deshabilitado',
 });
 
 test('la tarjeta de evento informa la categoría, la ubicación y permite consultar el detalle', () => {
-  const { container } = render(<MemoryRouter future={{ v7_startTransition: true, v7_relativeSplatPath: true }}><EventCard event={event} /></MemoryRouter>);
+  const { container } = render(<MemoryRouter><EventCard event={event} /></MemoryRouter>);
   expect(screen.getByText(event.title)).toBeVisible();
   expect(screen.getByText(event.category)).toBeVisible();
   expect(screen.getByText(event.location, { exact: false })).toBeVisible();
