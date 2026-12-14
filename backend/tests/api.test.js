@@ -1,4 +1,4 @@
-import { mkdtempSync, rmdirSync, unlinkSync } from 'node:fs';
+import { mkdtempSync, rmdirSync, unlinkSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterEach, beforeEach, describe, expect, jest, test } from '@jest/globals';
@@ -86,6 +86,31 @@ describe('Contrato HTTP', () => {
       expect(consoleError).toHaveBeenCalled();
     } finally {
       consoleError.mockRestore();
+    }
+  });
+
+  test('sirve el build y los enlaces directos sin interceptar rutas API', async () => {
+    const directory = mkdtempSync(join(tmpdir(), 'nexocampus-web-'));
+    const shell = join(directory, 'index.html');
+    const script = join(directory, 'app.js');
+    writeFileSync(shell, '<!doctype html><title>NEXO Campus</title><main id="root"></main>');
+    writeFileSync(script, 'document.title = "NEXO Campus";');
+    try {
+      const origin = 'http://127.0.0.1:3001';
+      const production = request(createApp({ db, frontendDirectory: directory, frontendOrigins: [origin] }));
+      await production.get('/').set('Accept', 'text/html').expect(200).expect(/id="root"/);
+      await production.get('/eventos/12').set('Accept', 'text/html').expect(200).expect(/id="root"/);
+      await production.get('/pagina-desconocida').set('Accept', 'text/html').expect(200).expect(/id="root"/);
+      await production.get('/app.js').expect(200).expect(/document.title/);
+      await production.get('/app-ausente.js').set('Accept', 'application/javascript').expect(404);
+      await production.get('/api/desconocida').set('Accept', 'text/html')
+        .expect('Content-Type', /json/).expect(404);
+      await production.post('/api/events').set('Origin', origin)
+        .send(eventFixture).expect('Access-Control-Allow-Origin', origin).expect(201);
+    } finally {
+      unlinkSync(shell);
+      unlinkSync(script);
+      rmdirSync(directory);
     }
   });
 });

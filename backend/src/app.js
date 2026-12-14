@@ -1,4 +1,5 @@
 import express from 'express';
+import { join } from 'node:path';
 import { apiRoutes } from './routes/api.js';
 import { ApiError, handleError } from './middleware/errors.js';
 
@@ -9,9 +10,13 @@ const defaultOrigins = [
   'http://127.0.0.1:4173',
 ];
 
-export function createApp({ db, origins = defaultOrigins }) {
+function missingRoute(_req, _res, next) {
+  next(new ApiError(404, 'No se encontró la ruta solicitada.'));
+}
+
+export function createApp({ db, origins = defaultOrigins, frontendDirectory, frontendOrigins = [] }) {
   const app = express();
-  const allowedOrigins = new Set(origins);
+  const allowedOrigins = new Set([...origins, ...frontendOrigins]);
   app.disable('x-powered-by');
 
   // Permite clientes locales configurados y mantiene la API de mismo origen.
@@ -32,8 +37,18 @@ export function createApp({ db, origins = defaultOrigins }) {
     return req.method === 'OPTIONS' ? res.sendStatus(204) : next();
   });
 
-  app.use('/api', express.json({ limit: '32kb' }), apiRoutes(db));
-  app.use((_req, _res, next) => next(new ApiError(404, 'No se encontró la ruta solicitada.')));
+  app.use('/api', express.json({ limit: '32kb' }), apiRoutes(db), missingRoute);
+
+  // El build comparte origen con la API y permite abrir enlaces directos del router.
+  if (frontendDirectory) {
+    app.use(express.static(frontendDirectory, { index: false }));
+    app.get('/{*path}', (req, res, next) => {
+      if (!req.accepts('html')) return next();
+      return res.sendFile(join(frontendDirectory, 'index.html'));
+    });
+  }
+
+  app.use(missingRoute);
   app.use(handleError);
   return app;
 }
