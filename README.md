@@ -1,6 +1,6 @@
 # NEXO Campus
 
-Sistema local de gestión de eventos académicos. Producto Académico N.º 04 de Ingeniería Web, Universidad Continental. Proyecto académico independiente con registros y escenas ilustrativas de demostración.
+Sistema local de gestión de eventos académicos. Producto Académico N.º 04 de Desarrollo de Aplicaciones Web, Universidad Continental. Proyecto académico independiente con registros y escenas ilustrativas de demostración.
 
 ## Inicio en Windows 11
 
